@@ -4,7 +4,7 @@ import styles from './Footer.module.css';
 
 const navigationItems = [
   { href: '/products', label: 'Products' },
-  { href: 'https://onebywants-api.onebywants.workers.dev/', label: 'API' },
+  { href: 'https://api.onebywants.com/', label: 'API' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
