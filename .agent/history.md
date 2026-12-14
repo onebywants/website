@@ -253,3 +253,9 @@
 ### src/components/Footer/Footer.tsx
 
 - 공통 푸터에 OneByWants API 디렉터리로 이동하는 API 링크를 추가했습니다.
+
+## 2026-12-14 16:56
+
+### src/components/Footer/Footer.tsx
+
+- 공통 푸터의 API 링크를 공식 주소 https://api.onebywants.com/ 로 변경했습니다.
