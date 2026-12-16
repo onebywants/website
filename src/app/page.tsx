@@ -1,6 +1,42 @@
 import Link from 'next/link';
 
+import { TableIcon } from '@/components/TableIcon';
+
 import styles from './page.module.css';
+import { pageMetadata, siteOrigin, webTableQueryUrl } from './site';
+
+export const metadata = pageMetadata(
+  'home',
+  'OneByWants | PriShare and Web Table Query API',
+  'Explore OneByWants products. Protect sensitive details in photos with PriShare or query public HTML tables with the Web Table Query API.',
+);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': siteOrigin + '/#organization',
+      name: 'OneByWants',
+      alternateName: '원바이원츠',
+      url: siteOrigin + '/',
+      logo: siteOrigin + '/brand/onebywants-symbol.svg',
+    },
+    {
+      '@type': 'WebSite',
+      name: 'OneByWants',
+      url: siteOrigin + '/',
+      publisher: { '@id': siteOrigin + '/#organization' },
+      mentions: {
+        '@type': 'WebAPI',
+        name: 'Web Table Query',
+        url: webTableQueryUrl,
+        documentation: webTableQueryUrl,
+        provider: { '@id': siteOrigin + '/#organization' },
+      },
+    },
+  ],
+};
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -25,6 +61,12 @@ const principles = [
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+        }}
+      />
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
@@ -61,7 +103,7 @@ export default function HomePage() {
           <div className={styles.productRow}>
             <Link
               aria-label="PriShare 자세히 보기"
-              className={styles.priShareCard}
+              className={styles.productCard}
               href="/products/prishare"
             >
               <div className={styles.productCopy}>
@@ -74,14 +116,21 @@ export default function HomePage() {
               </div>
               <img
                 alt=""
-                className={styles.priShareMark}
+                className={styles.productMark}
                 src={`${basePath}/brand/prishare-mark.svg`}
               />
             </Link>
-            <aside className={styles.moreProducts}>
-              <p className={styles.moreProductsLabel}>MORE PRODUCTS IN PROGRESS</p>
-              <p>More products will appear here as they are ready.</p>
-            </aside>
+            <a className={styles.productCard} href={webTableQueryUrl}>
+              <div className={styles.productCopy}>
+                <h3>Web Table Query</h3>
+                <p>
+                  Filter a public HTML table or calculate a total. Get just the
+                  rows or numbers you need as JSON.
+                </p>
+                <span className={styles.productLink}>Read the API guide&nbsp; →</span>
+              </div>
+              <TableIcon className={styles.productMark} />
+            </a>
           </div>
         </div>
       </section>

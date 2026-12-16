@@ -1,0 +1,19 @@
+# OneByWants
+
+> OneByWants builds PriShare for photo privacy and Web Table Query for querying public HTML tables.
+
+## Web Table Query API
+
+Use this API to filter, sort or aggregate rows from a public, static HTML table. For example, request the sum of purchases above a threshold without downloading all rows. Tables rendered only by JavaScript are unsupported.
+
+- [Web Table Query documentation](https://api.onebywants.com/api/web-table-query) — See supported inputs, limitations and example results.
+- [Quick start](https://api.onebywants.com/api/web-table-query.md) — List tables and columns, then query a table with a JSON request.
+- [OpenAPI 3.1](https://api.onebywants.com/api/web-table-query/openapi.json) — Read the request and response schemas for both operations.
+- [API directory for agents](https://api.onebywants.com/llms.txt) — Find available services and their endpoints.
+
+## Products and company
+
+- [Products](https://onebywants.com/products/) — Browse software and APIs.
+- [PriShare](https://onebywants.com/products/prishare/) — Hide sensitive details in photos before sharing.
+- [About OneByWants](https://onebywants.com/about/) — Learn about the company.
+- [Contact](https://onebywants.com/contact/) — Ask about products and support.

@@ -121,7 +121,8 @@
   line-height: 1.8125rem;
 }
 
-.productMeta {
+.productMeta,
+.resources {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
@@ -131,6 +132,17 @@
   font-size: 0.75rem;
   font-weight: 700;
   list-style: none;
+}
+
+.resources a {
+  color: var(--color-blue);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.resources a:hover {
+  color: var(--color-navy);
 }
 
 .productMeta li + li::before {
@@ -169,6 +181,20 @@
   font-weight: 700;
 }
 
+@media (min-width: 40.0625rem) and (max-width: 62rem) {
+  .productRow {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .productLink {
+    grid-column: 3;
+    justify-self: start;
+  }
+}
+
 @media (max-width: 48rem) {
   .heroInner {
     min-height: auto;
@@ -178,10 +204,6 @@
   .hero h1 {
     font-size: clamp(3.5rem, 9vw, 4.25rem);
     line-height: 1.1;
-  }
-
-  .productRow {
-    gap: 2rem;
   }
 
   .productCopy p {
@@ -203,11 +225,7 @@
   }
 
   .productCopy {
-    flex-basis: calc(100% - 9.75rem);
-  }
-
-  .productLink {
-    margin-left: 0;
+    flex-basis: 100%;
   }
 
   .futureNote {
@@ -245,15 +263,8 @@
     height: 2.75rem;
   }
 
-  .productCopy {
-    flex-basis: calc(100% - 7.75rem);
-  }
-
   .productCopy h2 {
     font-size: 2rem;
   }
 
-  .productLink {
-    margin-left: 0;
-  }
 }

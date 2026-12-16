@@ -1,4 +1,12 @@
+import { pageMetadata } from '@/app/site';
+
 import styles from './page.module.css';
+
+export const metadata = pageMetadata(
+  'contact',
+  'Contact',
+  'Contact OneByWants about PriShare, the Web Table Query API, product support or partnerships.',
+);
 
 export default function ContactPage() {
   return <>

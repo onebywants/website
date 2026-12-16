@@ -1,4 +1,12 @@
+import { pageMetadata } from '@/app/site';
+
 import styles from './page.module.css';
+
+export const metadata = pageMetadata(
+  'about',
+  'About',
+  'Learn how OneByWants chooses everyday problems to solve and builds software for them.',
+);
 
 const values = [
   ['Simple first', 'Start with a clear problem and solve it cleanly.'],

@@ -4,6 +4,7 @@ import { Plus_Jakarta_Sans } from 'next/font/google';
 import { Footer } from '@/components/Footer/Footer';
 import { Header } from '@/components/Header/Header';
 
+import { siteOrigin } from './site';
 import './globals.css';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -12,11 +13,12 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin),
   title: {
     default: 'OneByWants',
     template: '%s | OneByWants',
   },
-  description: 'OneByWants 공식 웹사이트',
+  description: 'OneByWants builds photo privacy tools and APIs for working with data on the web.',
 };
 
 type RootLayoutProps = Readonly<{

@@ -1,6 +1,15 @@
 import Link from 'next/link';
 
+import { pageMetadata, webTableQueryUrl } from '@/app/site';
+import { TableIcon } from '@/components/TableIcon';
+
 import styles from './page.module.css';
+
+export const metadata = pageMetadata(
+  'products',
+  'Products and APIs',
+  'Explore PriShare for Android and the Web Table Query API. Find examples of filtering, sorting and aggregating public HTML table data.',
+);
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -43,6 +52,28 @@ export default function ProductsPage() {
           <Link className={styles.productLink} href="/products/prishare">
             View PriShare&nbsp; →
           </Link>
+        </article>
+        <div className={styles.divider} />
+        <article className={styles.productRow}>
+          <p className={styles.productNumber}>02</p>
+          <TableIcon className={styles.productMark} />
+          <div className={styles.productCopy}>
+            <div className={styles.productTitle}>
+              <h2>Web Table Query</h2>
+              <span>REST API</span>
+            </div>
+            <p>
+              Query a public, static HTML table by URL. Apps and AI agents can
+              filter rows, sort values or request a sum or average as JSON.
+            </p>
+            <ul className={styles.resources} aria-label="Web Table Query resources">
+              <li><a href={webTableQueryUrl + '.md'}>Markdown quick start</a></li>
+              <li><a href={webTableQueryUrl + '/openapi.json'}>OpenAPI 3.1</a></li>
+            </ul>
+          </div>
+          <a className={styles.productLink} href={webTableQueryUrl}>
+            API documentation&nbsp; →
+          </a>
         </article>
         <div className={styles.divider} />
         <div className={styles.futureNote}>

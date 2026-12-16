@@ -259,3 +259,63 @@
 ### src/components/Footer/Footer.tsx
 
 - 공통 푸터의 API 링크를 공식 주소 https://api.onebywants.com/ 로 변경했습니다.
+
+## 2026-12-16 12:17
+
+### src/app/site.ts
+
+- 공식 홈페이지의 공개 경로 6개를 모으고 페이지별 제목, 설명, 대표 URL과 Open Graph 정보를 생성하도록 했습니다.
+
+### src/app/layout.tsx
+
+- 공통 메타데이터의 기준 주소와 기본 설명을 설정했습니다.
+
+### src/app/page.tsx
+
+- 홈페이지에 Web Table Query 설명과 API 사용법 링크를 추가했습니다.
+- 회사, 웹사이트, API와 문서 주소의 관계를 JSON-LD로 표시하고 홈페이지 검색 메타데이터를 적용했습니다.
+
+### src/app/page.module.css
+
+- PriShare와 Web Table Query에 공통 카드 스타일을 적용하고 화면 폭에 따라 배치를 조정했습니다.
+- 상단의 고정 크기로 인한 태블릿 가로 넘침과 모바일 제품 영역 겹침을 해소했습니다.
+
+### src/app/products/page.tsx
+
+- 제품 목록에 Web Table Query 사용 사례와 HTML 안내, Markdown 예제 및 OpenAPI 명세 링크를 추가하고 목록 메타데이터를 적용했습니다.
+
+### src/app/products/page.module.css
+
+- 문서 링크와 태블릿 및 모바일 제품 목록 배치를 조정했습니다.
+
+### src/components/TableIcon.tsx
+
+- 두 제품 영역에서 함께 사용하는 Web Table Query 표 아이콘을 추가했습니다.
+
+### src/app/products/prishare/page.tsx
+
+- PriShare 제품 소개의 제목과 설명, 대표 URL 및 Open Graph 정보를 추가했습니다.
+
+### src/app/privacy/prishare/page.tsx
+
+- 기존 방침 본문과 제목, 설명을 유지하고 대표 URL과 Open Graph 정보를 추가했습니다.
+
+### src/app/about/page.tsx
+
+- 회사 소개 페이지에 고유한 검색 메타데이터를 추가했습니다.
+
+### src/app/contact/page.tsx
+
+- 문의 페이지에 고유한 검색 메타데이터를 추가했습니다.
+
+### src/app/sitemap.ts
+
+- 홈페이지의 공개 페이지 6개를 대표 URL 기준으로 정적 사이트맵에 포함했습니다.
+
+### src/app/robots.ts
+
+- 공개 경로의 크롤링 허용과 홈페이지 사이트맵 위치를 정적 robots.txt로 제공합니다.
+
+### public/llms.txt
+
+- AI 에이전트가 Web Table Query의 지원 범위와 사용 예제, API 명세 및 서비스 목록을 찾을 수 있도록 안내를 추가했습니다.
