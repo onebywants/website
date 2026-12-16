@@ -121,6 +121,34 @@
   font-size: 1rem;
 }
 
+.apiLinks {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  font-weight: 700;
+  color: var(--color-blue);
+}
+
+.apiLinks ul {
+  display: flex;
+  flex: 1 1 32rem;
+  flex-wrap: wrap;
+  gap: 0.875rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-navy);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.apiLinks a:hover,
+.apiLinks a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 .productRow {
   display: flex;
   gap: 1rem;

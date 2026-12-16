@@ -3,15 +3,15 @@ import Link from 'next/link';
 import { TableIcon } from '@/components/TableIcon';
 
 import styles from './page.module.css';
-import { pageMetadata, siteOrigin, webTableQueryUrl } from './site';
+import { pageMetadata, publicApis, siteOrigin, type PublicApi } from './site';
 
 export const metadata = pageMetadata(
   'home',
-  'OneByWants | PriShare and Web Table Query API',
-  'Explore OneByWants products. Protect sensitive details in photos with PriShare or query public HTML tables with the Web Table Query API.',
+  'OneByWants | PriShare and APIs for AI agents',
+  'Protect sensitive details in photos with PriShare. Explore OneByWants APIs for apps and AI agents with examples and OpenAPI documentation.',
 );
 
-const structuredData = {
+const structuredData = (apis: PublicApi[]) => ({
   '@context': 'https://schema.org',
   '@graph': [
     {
@@ -27,16 +27,17 @@ const structuredData = {
       name: 'OneByWants',
       url: siteOrigin + '/',
       publisher: { '@id': siteOrigin + '/#organization' },
-      mentions: {
+      mentions: apis.map(({ name, description, url, version }) => ({
         '@type': 'WebAPI',
-        name: 'Web Table Query',
-        url: webTableQueryUrl,
-        documentation: webTableQueryUrl,
+        name,
+        description,
+        url,
+        documentation: { '@type': 'CreativeWork', url, version },
         provider: { '@id': siteOrigin + '/#organization' },
-      },
+      })),
     },
   ],
-};
+});
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -58,13 +59,16 @@ const principles = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const apis = await publicApis();
+  const featured = apis.find(api => api.id === 'web-table-query');
+  const more = apis.filter(api => api !== featured);
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(structuredData(apis)).replace(/</g, '\\u003c'),
         }}
       />
       <section className={styles.hero}>
@@ -120,18 +124,30 @@ export default function HomePage() {
                 src={`${basePath}/brand/prishare-mark.svg`}
               />
             </Link>
-            <a className={styles.productCard} href={webTableQueryUrl}>
-              <div className={styles.productCopy}>
-                <h3>Web Table Query</h3>
-                <p>
-                  Filter a public HTML table or calculate a total. Get just the
-                  rows or numbers you need as JSON.
-                </p>
-                <span className={styles.productLink}>Read the API guide&nbsp; →</span>
-              </div>
-              <TableIcon className={styles.productMark} />
-            </a>
+            {featured && (
+              <a className={styles.productCard} href={featured.url}>
+                <div className={styles.productCopy}>
+                  <h3>{featured.name}</h3>
+                  <p>
+                    Filter a public HTML table or calculate a total. Get just the
+                    rows or numbers you need as JSON.
+                  </p>
+                  <span className={styles.productLink}>Read the API guide&nbsp; →</span>
+                </div>
+                <TableIcon className={styles.productMark} />
+              </a>
+            )}
           </div>
+          {more.length > 0 && (
+            <div className={styles.apiLinks}>
+              <Link href="/products">All products and APIs →</Link>
+              <ul>
+                {more.map(api => (
+                  <li key={api.id}><a href={api.url}>{api.name}</a></li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 

@@ -313,3 +313,41 @@
 ### public/llms.txt
 
 - AI 에이전트가 Web Table Query의 지원 범위와 사용 예제, API 명세 및 서비스 목록을 찾을 수 있도록 안내를 추가했습니다.
+
+## 2026-12-16 17:10
+
+### next.config.ts
+
+- 정적 빌드 시작 시 공개 API 목록을 한 번 읽어 하위 빌드 프로세스와 공유하도록 했습니다. 다음 빌드에서 이전 조회 결과가 재사용되는 문제를 해결했습니다.
+
+### src/app/site.ts
+
+- 운영 또는 로컬 서비스 목록에서 중복 ID와 잘못된 형식을 검증하고 활성 API의 메타데이터와 공식 문서 주소를 구성했습니다.
+
+### src/app/page.tsx
+
+- 활성 API 전체의 소개 링크와 JSON-LD를 생성하고 Web Table Query가 공개된 경우 기존 대표 카드를 유지했습니다.
+
+### src/app/page.module.css
+
+- 추가 API 링크를 화면 폭에 맞춰 여러 줄로 배치했습니다.
+
+### src/app/products/page.tsx
+
+- 활성 API별 설명과 HTML·Markdown·OpenAPI 링크를 제공하고 기존 PriShare 항목을 유지했습니다.
+
+### src/app/products/page.module.css
+
+- API 아이콘과 긴 서비스명의 줄바꿈을 지원했습니다.
+
+### public/llms.txt
+
+- 단일 서비스만 안내하던 고정 파일을 정적 경로 생성 방식으로 전환했습니다.
+
+### src/app/llms.txt/route.ts
+
+- 기존 회사·제품 및 Web Table Query 안내를 유지하며 모든 활성 API의 설명과 문서 링크를 정적 텍스트로 생성했습니다.
+
+### README.md
+
+- 로컬 API 연동 빌드, 배포 전 정적 결과 검증 및 Pages 연동 절차를 기록했습니다.

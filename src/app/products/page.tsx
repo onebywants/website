@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import { Fragment } from 'react';
 
-import { pageMetadata, webTableQueryUrl } from '@/app/site';
+import { pageMetadata, publicApis } from '@/app/site';
 import { TableIcon } from '@/components/TableIcon';
 
 import styles from './page.module.css';
@@ -8,12 +9,13 @@ import styles from './page.module.css';
 export const metadata = pageMetadata(
   'products',
   'Products and APIs',
-  'Explore PriShare for Android and the Web Table Query API. Find examples of filtering, sorting and aggregating public HTML table data.',
+  'Explore PriShare for Android and the complete list of OneByWants APIs. Read Markdown quick starts and OpenAPI schemas for each service.',
 );
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const apis = await publicApis();
   return <>
     <section className={styles.hero}>
       <div className={styles.heroInner}>
@@ -53,28 +55,36 @@ export default function ProductsPage() {
             View PriShare&nbsp; →
           </Link>
         </article>
-        <div className={styles.divider} />
-        <article className={styles.productRow}>
-          <p className={styles.productNumber}>02</p>
-          <TableIcon className={styles.productMark} />
-          <div className={styles.productCopy}>
-            <div className={styles.productTitle}>
-              <h2>Web Table Query</h2>
-              <span>REST API</span>
-            </div>
-            <p>
-              Query a public, static HTML table by URL. Apps and AI agents can
-              filter rows, sort values or request a sum or average as JSON.
-            </p>
-            <ul className={styles.resources} aria-label="Web Table Query resources">
-              <li><a href={webTableQueryUrl + '.md'}>Markdown quick start</a></li>
-              <li><a href={webTableQueryUrl + '/openapi.json'}>OpenAPI 3.1</a></li>
-            </ul>
-          </div>
-          <a className={styles.productLink} href={webTableQueryUrl}>
-            API documentation&nbsp; →
-          </a>
-        </article>
+        {apis.map((api, index) => (
+          <Fragment key={api.id}>
+            <div className={styles.divider} />
+            <article className={styles.productRow}>
+              <p className={styles.productNumber}>{String(index + 2).padStart(2, '0')}</p>
+              {api.id === 'web-table-query' ? (
+                <TableIcon className={styles.productMark} />
+              ) : (
+                <span className={styles.apiMark} aria-hidden="true">{'{ }'}</span>
+              )}
+              <div className={styles.productCopy}>
+                <div className={styles.productTitle}>
+                  <h2>{api.name}</h2>
+                  <span>REST API</span>
+                </div>
+                <p>
+                  {api.description}
+                  {api.id === 'web-table-query' && ' Filter rows, sort values or request a sum or average as JSON.'}
+                </p>
+                <ul className={styles.resources} aria-label={api.name + ' resources'}>
+                  <li><a href={api.url + '.md'}>Markdown quick start</a></li>
+                  <li><a href={api.url + '/openapi.json'}>OpenAPI 3.1</a></li>
+                </ul>
+              </div>
+              <a className={styles.productLink} href={api.url} aria-label={api.name + ' API documentation'}>
+                API documentation&nbsp; →
+              </a>
+            </article>
+          </Fragment>
+        ))}
         <div className={styles.divider} />
         <div className={styles.futureNote}>
           <p>More products will appear here as they are ready.</p>
