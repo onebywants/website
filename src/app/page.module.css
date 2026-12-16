@@ -13,7 +13,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 32.5rem;
+  min-height: 32.5rem;
   padding: 5.75rem 0 6rem;
 }
 
@@ -32,7 +32,6 @@
 .productCopy h3,
 .productCopy p,
 .productLink,
-.moreProducts p,
 .principles h2,
 .principle p,
 .principle h3 {
@@ -47,7 +46,7 @@
 }
 
 .headline {
-  width: 40.625rem;
+  width: min(100%, 40.625rem);
   margin: 0;
   color: var(--color-navy);
   font-size: 4.75rem;
@@ -57,7 +56,7 @@
 }
 
 .heroDescription {
-  width: 35.625rem;
+  width: min(100%, 35.625rem);
   color: var(--color-navigation);
   font-size: 1.1875rem;
   line-height: 1.875rem;
@@ -99,7 +98,7 @@
   display: flex;
   flex-direction: column;
   gap: 2.125rem;
-  height: 26.875rem;
+  min-height: 26.875rem;
   padding: 4.625rem 0 4.375rem;
 }
 
@@ -127,27 +126,22 @@
   gap: 1rem;
 }
 
-.priShareCard,
-.moreProducts {
-  min-height: 11.875rem;
-}
-
-.priShareCard {
-  border: 1px solid #e3e3de;
-  border-radius: 1rem;
-}
-
-.priShareCard {
+.productCard {
   display: flex;
-  flex: 1 1 53.75rem;
+  flex: 1;
+  min-width: 0;
+  min-height: 11.875rem;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
   padding: 1.625rem 1.75rem;
+  border: 1px solid #e3e3de;
+  border-radius: 1rem;
   background: #fbfbf9;
 }
 
-.priShareCard:hover {
+.productCard:hover,
+.productCard:focus-visible {
   border-color: var(--color-blue);
 }
 
@@ -156,6 +150,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.75rem;
+  align-self: stretch;
+  justify-content: center;
 }
 
 .productCopy h3 {
@@ -177,29 +173,10 @@
   font-weight: 700;
 }
 
-.priShareMark {
+.productMark {
   flex: none;
   width: 3.375rem;
   height: 3.375rem;
-}
-
-.moreProducts {
-  display: flex;
-  flex: 0 1 26.25rem;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1rem;
-  padding: 1.625rem 0 1.625rem 1.75rem;
-  border-left: 1px solid #e3e3de;
-  color: var(--color-navigation);
-  font-size: 0.9375rem;
-  line-height: 1.5rem;
-}
-
-.moreProductsLabel {
-  color: var(--color-navigation);
-  font-size: 0.8125rem;
-  font-weight: 700;
 }
 
 .principlesInner {
@@ -256,9 +233,32 @@
   line-height: 1.5rem;
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 71rem) {
   .heroInner {
     gap: 2rem;
+  }
+
+  .heroCopy {
+    min-width: 0;
+  }
+
+  .symbolAccent {
+    flex-basis: 12rem;
+  }
+}
+
+@media (max-width: 60rem) {
+  .productRow {
+    flex-direction: column;
+  }
+
+  .productCard {
+    flex: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  .heroInner {
     min-height: auto;
     padding: 5rem 0;
   }
@@ -275,7 +275,6 @@
   }
 
   .symbolAccent {
-    flex-basis: 12rem;
     height: auto;
   }
 
@@ -287,18 +286,6 @@
   .principlesInner {
     height: auto;
     min-height: auto;
-  }
-
-  .productRow {
-    flex-direction: column;
-  }
-
-  .priShareCard {
-    flex: 0 1 auto;
-  }
-
-  .moreProducts {
-    flex-basis: auto;
   }
 
   .principle {
@@ -324,6 +311,7 @@
 
   .symbolAccent {
     align-self: center;
+    flex-basis: auto;
   }
 
   .productsInner {
@@ -371,21 +359,13 @@
     font-size: 1.875rem;
   }
 
-  .priShareCard,
-  .moreProducts {
+  .productCard {
+    gap: 0.75rem;
     padding: 1.5rem;
-  }
-
-  .moreProducts {
-    border-top: 1px solid #e3e3de;
-    border-left: 0;
-  }
-
-  .priShareCard {
     align-items: flex-start;
   }
 
-  .priShareMark {
+  .productMark {
     width: 2.75rem;
     height: 2.75rem;
   }

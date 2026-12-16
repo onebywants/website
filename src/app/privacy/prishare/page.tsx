@@ -1,11 +1,12 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/app/site';
 
 import styles from './page.module.css';
 
-export const metadata: Metadata = {
-  title: 'PriShare Privacy Policy',
-  description: 'PriShare 개인정보처리방침 및 Privacy Policy',
-};
+export const metadata = pageMetadata(
+  'privacy',
+  'PriShare Privacy Policy',
+  'PriShare 개인정보처리방침 및 Privacy Policy',
+);
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (

@@ -1,4 +1,12 @@
+import { pageMetadata } from '@/app/site';
+
 import styles from './page.module.css';
+
+export const metadata = pageMetadata(
+  'priShare',
+  'PriShare for Android',
+  'Find and hide faces and sensitive text on your device before sharing a photo. PriShare leaves the original untouched.',
+);
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
