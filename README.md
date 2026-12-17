@@ -4,7 +4,7 @@ Next.js 정적 내보내기를 사용한다. `npm ci`, `npm run lint`, `npm run 
 
 ## API 목록
 
-빌드 시작 시 `https://api.onebywants.com/v1/services`에서 공개 목록을 한 번 읽는다. `active` 서비스의 이름, 설명, 버전과 공식 문서 주소를 홈 링크와 JSON-LD, 제품 목록, `/llms.txt`에 사용한다. Web Table Query는 활성 상태일 때 기존 대표 카드와 활용 예시를 유지한다. 홈페이지 사이트맵은 홈페이지의 여섯 페이지를 가리킨다. 개별 API 소개 페이지는 API 호스트의 사이트맵이 관리한다.
+빌드 시작 시 `https://api.onebywants.com/v1/services`에서 공개 목록을 한 번 읽는다. `active` 서비스의 이름, 설명, 버전과 공식 문서 주소를 홈의 독립된 API 영역, JSON-LD와 `/llms.txt`에 반영한다. Web Table Query가 활성 상태이면 맨 앞에 표시한다. 새 API도 기본 아이콘과 함께 자동으로 추가된다. Products 영역과 `/products/` 본문에는 소프트웨어 제품만 표시한다. 메뉴의 API와 홈의 All APIs는 별도 페이지 없이 `https://api.onebywants.com/`으로 이동한다. API 카드에서는 개별 문서를 열고, `/llms.txt`에서는 각 API의 HTML·Markdown·OpenAPI를 안내한다. 홈페이지 사이트맵은 홈페이지의 여섯 페이지를 가리킨다. 개별 API 소개 페이지는 API 호스트의 사이트맵이 관리한다.
 
 목록을 가져올 수 없거나, ID가 중복되거나, 공개 메타데이터가 잘못되거나, 활성 서비스가 하나도 없으면 빌드를 중단한다. `PUBLIC_API_SNAPSHOT`은 빌드 프로세스 사이에서만 쓰는 임시 값이므로 운영 환경이나 .env에 등록하지 않는다. 홈페이지 방문 시 API를 호출하지 않는다.
 

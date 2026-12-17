@@ -28,7 +28,7 @@ export async function GET() {
     ]),
     '', '## Products and company',
     '',
-    '- [Products](https://onebywants.com/products/) — Browse software and APIs.',
+    '- [Products](https://onebywants.com/products/) — Browse software products.',
     '- [PriShare](https://onebywants.com/products/prishare/) — Hide sensitive details in photos before sharing.',
     '- [About OneByWants](https://onebywants.com/about/) — Learn about the company.',
     '- [Contact](https://onebywants.com/contact/) — Ask about products and support.',

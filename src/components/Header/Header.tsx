@@ -1,11 +1,14 @@
 import Link from 'next/link';
 
+import { apiOrigin } from '@/app/site';
+
 import styles from './Header.module.css';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 const navigationItems = [
   { href: '/products', label: 'Products' },
+  { href: apiOrigin + '/', label: 'API' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];

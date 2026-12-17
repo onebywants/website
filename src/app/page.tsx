@@ -1,9 +1,9 @@
 import Link from 'next/link';
 
-import { TableIcon } from '@/components/TableIcon';
+import { ApiIcon } from '@/components/ApiIcon';
 
 import styles from './page.module.css';
-import { pageMetadata, publicApis, siteOrigin, type PublicApi } from './site';
+import { apiOrigin, pageMetadata, publicApis, siteOrigin, type PublicApi } from './site';
 
 export const metadata = pageMetadata(
   'home',
@@ -62,7 +62,7 @@ const principles = [
 export default async function HomePage() {
   const apis = await publicApis();
   const featured = apis.find(api => api.id === 'web-table-query');
-  const more = apis.filter(api => api !== featured);
+  const orderedApis = featured ? [featured, ...apis.filter(api => api !== featured)] : apis;
   return (
     <>
       <script
@@ -104,50 +104,48 @@ export default async function HomePage() {
             <h2 id="products-heading">Products</h2>
             <p>Software products by OneByWants.</p>
           </div>
-          <div className={styles.productRow}>
-            <Link
-              aria-label="PriShare 자세히 보기"
-              className={styles.productCard}
-              href="/products/prishare"
-            >
-              <div className={styles.productCopy}>
-                <h3>PriShare</h3>
-                <p>
-                  Detect sensitive content on your photos and share a safer copy
-                  — without changing the original.
-                </p>
-                <span className={styles.productLink}>Learn more&nbsp; →</span>
-              </div>
-              <img
-                alt=""
-                className={styles.productMark}
-                src={`${basePath}/brand/prishare-mark.svg`}
-              />
-            </Link>
-            {featured && (
-              <a className={styles.productCard} href={featured.url}>
+          <Link
+            aria-label="PriShare 자세히 보기"
+            className={styles.productCard}
+            href="/products/prishare"
+          >
+            <div className={styles.productCopy}>
+              <h3>PriShare</h3>
+              <p>
+                Detect sensitive content on your photos and share a safer copy
+                — without changing the original.
+              </p>
+              <span className={styles.productLink}>Learn more&nbsp; →</span>
+            </div>
+            <img
+              alt=""
+              className={styles.productMark}
+              src={`${basePath}/brand/prishare-mark.svg`}
+            />
+          </Link>
+          <Link className={styles.sectionLink} href="/products">All products&nbsp; →</Link>
+        </div>
+      </section>
+
+      <section aria-labelledby="api-heading" className={styles.products}>
+        <div className={styles.productsInner}>
+          <div className={styles.sectionHeading}>
+            <h2 id="api-heading">API</h2>
+            <p>APIs for AI agents and applications.</p>
+          </div>
+          <div className={styles.apiGrid}>
+            {orderedApis.map(api => (
+              <a key={api.id} className={styles.productCard} href={api.url}>
                 <div className={styles.productCopy}>
-                  <h3>{featured.name}</h3>
-                  <p>
-                    Filter a public HTML table or calculate a total. Get just the
-                    rows or numbers you need as JSON.
-                  </p>
+                  <h3>{api.name}</h3>
+                  <p>{api.description}</p>
                   <span className={styles.productLink}>Read the API guide&nbsp; →</span>
                 </div>
-                <TableIcon className={styles.productMark} />
+                <ApiIcon id={api.id} className={styles.productMark} />
               </a>
-            )}
+            ))}
           </div>
-          {more.length > 0 && (
-            <div className={styles.apiLinks}>
-              <Link href="/products">All products and APIs →</Link>
-              <ul>
-                {more.map(api => (
-                  <li key={api.id}><a href={api.url}>{api.name}</a></li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <a className={styles.sectionLink} href={apiOrigin + '/'}>All APIs&nbsp; →</a>
         </div>
       </section>
 

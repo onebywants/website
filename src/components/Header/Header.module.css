@@ -104,7 +104,20 @@
 
   .navigation {
     flex: none;
-    gap: 0.5rem;
-    font-size: 0.6875rem;
+    gap: clamp(0.5rem, 3vw, 0.875rem);
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 23.5rem) {
+  .inner {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.875rem;
+    padding: 1rem 0;
+  }
+
+  .navigation {
+    gap: 1.25rem;
   }
 }

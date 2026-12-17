@@ -121,42 +121,31 @@
   font-size: 1rem;
 }
 
-.apiLinks {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
+.products + .products .productsInner {
+  padding-top: 0;
+}
+
+.sectionLink {
+  align-self: flex-start;
+  font-size: 0.9375rem;
   font-weight: 700;
   color: var(--color-blue);
 }
 
-.apiLinks ul {
-  display: flex;
-  flex: 1 1 32rem;
-  flex-wrap: wrap;
-  gap: 0.875rem 1.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--color-navy);
-  font-size: 0.9375rem;
-  overflow-wrap: anywhere;
-}
-
-.apiLinks a:hover,
-.apiLinks a:focus-visible {
+.sectionLink:hover,
+.sectionLink:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
-.productRow {
-  display: flex;
+.apiGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 
 .productCard {
   display: flex;
-  flex: 1;
   min-width: 0;
   min-height: 11.875rem;
   align-items: center;
@@ -174,6 +163,8 @@
 }
 
 .productCopy {
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -183,6 +174,7 @@
 }
 
 .productCopy h3 {
+  text-wrap: balance;
   color: var(--color-navy);
   font-size: 1.625rem;
   font-weight: 700;
@@ -193,6 +185,10 @@
   color: var(--color-navigation);
   font-size: 0.9375rem;
   line-height: 1.5rem;
+}
+
+.apiGrid .productLink {
+  margin-top: auto;
 }
 
 .productLink {
@@ -276,12 +272,8 @@
 }
 
 @media (max-width: 60rem) {
-  .productRow {
-    flex-direction: column;
-  }
-
-  .productCard {
-    flex: none;
+  .apiGrid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -388,12 +380,29 @@
   }
 
   .productCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.75rem;
-    padding: 1.5rem;
-    align-items: flex-start;
+    min-height: auto;
+    padding: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .productCopy {
+    display: contents;
+  }
+
+  .productCopy h3 {
+    font-size: 1.375rem;
+  }
+
+  .productCopy p,
+  .productLink {
+    grid-column: 1 / -1;
   }
 
   .productMark {
+    grid-area: 1 / 2;
     width: 2.75rem;
     height: 2.75rem;
   }

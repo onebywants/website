@@ -351,3 +351,41 @@
 ### README.md
 
 - 로컬 API 연동 빌드, 배포 전 정적 결과 검증 및 Pages 연동 절차를 기록했습니다.
+
+## 2026-12-17 09:10
+
+### src/components/Header/Header.tsx
+
+- Products 다음에 공식 API 사이트로 연결되는 API 메뉴를 추가했습니다.
+
+### src/components/Header/Header.module.css
+
+- 화면이 좁을 때 로고와 네 메뉴가 겹치지 않도록 간격과 정렬을 조정했습니다.
+
+### src/app/page.tsx
+
+- Products 카드 아래의 API 영역에 활성 서비스별 카드와 전체 API 링크를 배치했습니다. 기존 Web Table Query를 첫 카드로 유지했습니다.
+
+### src/app/page.module.css
+
+- 기존 카드 스타일을 공유하고 화면 너비에 따라 API 목록을 두 열 또는 한 열로 구성했습니다. 모바일에서는 설명이 전체 폭을 활용하도록 했습니다.
+
+### src/components/ApiIcon.tsx
+
+- 웹 표 아이콘을 재사용하고 비용 정산·금액 조합·근무표 아이콘과 새로운 서비스용 기본 아이콘을 추가했습니다.
+
+### src/app/products/page.tsx
+
+- Products에서 API 목록과 문서 링크를 제거하고 페이지 제목과 설명을 소프트웨어 제품에 맞게 수정했습니다.
+
+### src/app/products/page.module.css
+
+- 제품 목록에서 사용하지 않는 API 아이콘과 문서 링크 스타일을 제거했습니다.
+
+### src/app/llms.txt/route.ts
+
+- Products 링크의 설명을 소프트웨어 제품으로 한정하고 별도 API 안내를 유지했습니다.
+
+### README.md
+
+- 홈의 API 서비스 자동 반영과 제품·API 이동 경로를 안내했습니다.

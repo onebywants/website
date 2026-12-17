@@ -76,16 +76,6 @@
   flex: 0 0 3.75rem;
 }
 
-.apiMark {
-  display: grid;
-  place-items: center;
-  border-radius: 0.75rem;
-  color: var(--color-blue);
-  background: #e6f0ff;
-  font: 700 1.375rem/1 monospace;
-}
-
-.apiMark,
 .productMark {
   flex: none;
   width: 3.5rem;
@@ -133,8 +123,7 @@
   line-height: 1.8125rem;
 }
 
-.productMeta,
-.resources {
+.productMeta {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
@@ -144,17 +133,6 @@
   font-size: 0.75rem;
   font-weight: 700;
   list-style: none;
-}
-
-.resources a {
-  color: var(--color-blue);
-  font-size: 0.875rem;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.resources a:hover {
-  color: var(--color-navy);
 }
 
 .productMeta li + li::before {
@@ -270,7 +248,6 @@
     flex-basis: 2.5rem;
   }
 
-  .apiMark,
   .productMark {
     width: 2.75rem;
     height: 2.75rem;
